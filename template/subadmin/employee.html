@@ -1,0 +1,298 @@
+{% extends 'subadmin/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+{% load static %}
+<div class="pagetitle">
+  <h1>Employee</h1>
+   
+</div>
+     <section class="section dashboard">
+      <div class="row">
+
+        <!-- Left side columns -->
+        <div class="col-lg-8">
+          <div class="row">
+
+            <!-- Sales Card -->
+            <div class="col-xxl-4 col-md-6">
+              <div class="card info-card sales-card">
+
+                <div class="filter">
+                  <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                  <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                    <li class="dropdown-header text-start">
+                      <h6>Filter</h6>
+                    </li>
+
+                    <li><a class="dropdown-item" href="#">Today</a></li>
+                    <li><a class="dropdown-item" href="#">This Month</a></li>
+                    <li><a class="dropdown-item" href="#">This Year</a></li>
+                  </ul>
+                </div>
+
+                <div class="card-body">
+                  <h5 class="card-title">Total employe<span>12%</span></h5>
+
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-cart"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6>{{totalemploye}}</h6>
+                      <span class="text-success small pt-1 fw-bold">12%</span> <span class="text-muted small pt-2 ps-1">increase</span>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- End Sales Card -->
+
+            <!-- Revenue Card -->
+            <div class="col-xxl-4 col-md-6">
+              <div class="card info-card revenue-card">
+
+                <div class="filter">
+                  <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                  <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                    <li class="dropdown-header text-start">
+                      <h6>Filter</h6>
+                    </li>
+
+                    <li><a class="dropdown-item" href="#">Today</a></li>
+                    <li><a class="dropdown-item" href="#">This Month</a></li>
+                    <li><a class="dropdown-item" href="#">This Year</a></li>
+                  </ul>
+                </div>
+
+                <div class="card-body">
+                  <h5 class="card-title">active employe<span>| This Month</span></h5>
+
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6>{{ activeemploye }}</h6>
+                      <span class="text-success small pt-1 fw-bold">8%</span> <span class="text-muted small pt-2 ps-1">increase</span>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- End Revenue Card -->
+             <!-- Revenue Card -->
+            <div class="col-xxl-4 col-md-6">
+              <div class="card info-card revenue-card">
+
+                <div class="filter">
+                  <a class="icon" href="#" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></a>
+                  <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                    <li class="dropdown-header text-start">
+                      <h6>Filter</h6>
+                    </li>
+
+                    <li><a class="dropdown-item" href="#">Today</a></li>
+                    <li><a class="dropdown-item" href="#">This Month</a></li>
+                    <li><a class="dropdown-item" href="#">This Year</a></li>
+                  </ul>
+                </div>
+
+                <div class="card-body">
+                  <h5 class="card-title">inactive employe<span>| This Month</span></h5>
+
+                  <div class="d-flex align-items-center">
+                    <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                      <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <div class="ps-3">
+                      <h6>{{ inactiveemploye }}</h6>
+                      <span class="text-success small pt-1 fw-bold">8%</span> <span class="text-muted small pt-2 ps-1">increase</span>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div><!-- End Revenue Card -->
+        <!-- Products Section -->
+<div class="col-12 mt-4">
+  <div class="card">
+
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="card-title">Employe</h5>
+
+        <!-- Add Product Button -->
+        <button class="btn btn-primary btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#addProductModal">
+          + Add Employe
+        </button>
+      </div>
+
+      <!-- Product Table -->
+      <table class="table table-sm table-hover mt-3">
+        <thead>
+         
+          <tr>
+            <th>Emplopye Name</th>
+            <th>Emplopye_designation</th>
+            <th>Emplopye_email</th>
+            <th>Emplopye_age</th>
+            <th>Govt_id</th>
+            <th>Status</th>
+            <th>Action</th>
+
+          </tr>
+       
+  <tbody>
+  {% for emp in employees %}
+  <tr>
+    <td>{{ emp.employe_name }}</td>
+    <td>{{ emp.employe_designation }}</td>
+    <td>{{ emp.employe_email }}</td>
+    <td>{{ emp.age }}</td>
+    <td>{{ emp.govt_id }}</td>
+      <form method="post" action="./edit_status">
+        {% csrf_token %}
+    <td>
+        <input type="hidden"  value={{emp.Employe_id}} name="id" class="form-control" required>
+
+     
+      
+      {% if emp.status == "active" %}
+        <button class="badge bg-success">Active</button>
+      {% else %}
+        <button class="badge bg-danger">Inactive</button>
+      {% endif  %}
+    </td>
+  </form>
+    <td><button data-bs-toggle="modal"
+                data-bs-target="#editEmployeeModal{{ emp.Employe_id }}">Edit</button></td>
+  </tr>
+  {% empty %}
+  <tr>
+    <td colspan="6" class="text-center">No Employee Found</td>
+  </tr>
+  {% endfor %}
+</tbody>
+
+  </table>
+      
+
+    </div>
+  </div>
+</div>
+
+<!-- edit user details -->
+      {% for emp in employees %}
+<div class="modal fade" id="editEmployeeModal{{ emp.Employe_id }}" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form method="POST" action="./edit">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Employe</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Emplopye Name</label>
+            <input type="text" value={{emp.employe_name}} name="name" class="form-control" required>
+          </div>
+            <input type="hidden"  value={{emp.Employe_id}} name="id" class="form-control" required>
+
+          <div class="mb-3">
+            <label class="form-label">Employe_email</label>
+            <input type="email" value={{emp.employe_email}} step="0.01" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Emplopye_designation</label>
+            <input type="text" value={{emp.employe_designation}} step="0.01" name="designation" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">govt_id</label>
+            <input type="text" value={{emp.govt_id}} step="0.01" name="govt_id" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">age</label>
+            <input type="text" value={{emp.age}} step="0.01" name="age" class="form-control" required>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="" class="btn btn-success">Save</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+</div>
+    {% endfor %}
+<!-- Add Product Modal -->
+<div class="modal fade" id="addProductModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <form method="POST" action="./emp">
+        {% csrf_token %}
+        <a href="./emp">
+         <button>edit</button>
+        </a>
+
+        <div class="modal-header">
+          <h5 class="modal-title">Add Employe</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Emplopye Name</label>
+            <input type="text" name="name" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Employe_email</label>
+            <input type="email" step="0.01" name="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Emplopye_designation</label>
+            <input type="text" step="0.01" name="designation" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">govt_id</label>
+            <input type="text" step="0.01" name="govt_id" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">age</label>
+            <input type="text" step="0.01" name="age" class="form-control" required>
+          </div>
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <input type="text" name="status" class="form-control" required>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="" class="btn btn-success">Save</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+</section>
+</div>
+{% endblock %}         

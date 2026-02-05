@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Source Codes By CodingNepal - www.codingnepalweb.com -->
+ {% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Form in HTML and CSS | CodingNepal</title>
+  <link rel="stylesheet" href="{% static 'assets1/css/style.css' %}" />
+</head>
+<body>
+  <div class="login_form">
+    <!-- Login form container -->
+    <form method="post" action="./forget">
+         {% csrf_token %} 
+      <h3>Forgot Password</h3>
+        <!-- Google button -->
+      <!-- Login option separator -->
+
+      <!-- Email input box -->
+      <div class="input_box">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="em" placeholder="Enter email address" required />
+        {% if message %}
+        <p style="color: red;">{{ message }}</p>
+        {% endif %}
+      </div>
+       <!-- Login button -->
+      <button type="submit">Submit</button>
+      <p class="sign_up">Know your account details? <a href="./login">Sign In</a></p>
+    </form>
+  </div>
+</body>
+</html>

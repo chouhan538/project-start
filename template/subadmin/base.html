@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block title %}Dashboard{% endblock %}</title>
+
+  <!-- Favicons -->
+  <link href="{% static 'assets4/img/favicon.png' %}" rel="icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans|Nunito|Poppins" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="{% static 'assets4/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets4/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets4/vendor/simple-datatables/style.css' %}" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link href="{% static 'assets4/css/style.css' %}" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="header" class="header fixed-top d-flex align-items-center">
+  <div class="d-flex align-items-center justify-content-between">
+    <a href="#" class="logo d-flex align-items-center">
+      <img src="{% static 'assets4/img/logo.png' %}">
+      <span class="d-none d-lg-block">NiceAdmin</span>
+    </a>
+    <i class="bi bi-list toggle-sidebar-btn"></i>
+  </div>
+</header>
+
+<!-- ===== SIDEBAR ===== -->
+{% include 'subadmin/sidebar.html' %}
+
+<!-- ===== MAIN CONTENT ===== -->
+<main id="main" class="main">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer" class="footer">
+  <div class="copyright">
+    © Copyright <strong>NiceAdmin</strong>
+  </div>
+</footer>
+
+<!-- Vendor JS -->
+<script src="{% static 'assets4/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'assets4/vendor/simple-datatables/simple-datatables.js' %}"></script>
+
+<!-- Main JS -->
+<script src="{% static 'assets4/js/main.js' %}"></script>
+
+</body>
+</html>

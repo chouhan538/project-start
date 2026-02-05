@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- Source Codes By CodingNepal - www.codingnepalweb.com -->
+ {% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Form in HTML and CSS | CodingNepal</title>
+  <link rel="stylesheet" href="{% static 'assets1/css/style.css' %}" />
+</head>
+<body>
+  <div class="login_form">
+    <!-- Login form container -->
+    <form action="./reset" method="post">
+         {% csrf_token %} 
+      <h3>Reset Password</h3>
+        <!-- Google button -->
+      <!-- Login option separator -->
+      <div class="input_box">
+        <div class="password_title">
+          <label for="new">New Password</label>
+        </div>
+        <input type="password" id="new" name="new" placeholder="Enter your password" required />
+      </div>
+            <div class="input_box">
+        <div class="password_title">
+          <label for="Confirm">Confirm Password</label>
+            {% if mes %}
+          <p style="color: red;">{{ mes }}</p>
+          {% endif %}
+        </div>
+        <input type="password" id="confirm" name="cpass"  placeholder="Enter your password" required />
+      </div>
+
+      <!-- Email input box -->
+       <!-- Login button -->
+      <button type="submit">Save</button>
+      <p class="sign_up">Know your account details? <a href="./login">Sign In</a></p>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- Source Codes By CodingNepal - www.codingnepalweb.com -->
+ {% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Form in HTML and CSS | CodingNepal</title>
+  <link rel="stylesheet" href="{% static 'assets1/css/style.css' %}" />
+</head>
+<body>
+  <div class="login_form">
+    <!-- Login form container -->
+    <form method="post" action="./otp">
+    {% csrf_token %}
+          <div class="input_box">
+            <h3>VERIFIED OTP</h3>
+        <label for="OTP"> Enter OTP</label>
+        <input type="number" id="number" name="otp" placeholder="Enter OTP " required />
+     
+      </div>
+       <!-- Login button -->
+      <button type="submit">Submit</button>
+      
+    </form>
+  </div>
+</body>
+</html>
